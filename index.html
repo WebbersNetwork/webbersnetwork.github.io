@@ -624,6 +624,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
     };
 
     const onClick = event => {
+      if (live && eatClick && event.detail > 0 && stage.contains(event.target)) { eatClick = false; event.preventDefault(); return; }
       if (!live || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey) return;
       const close = event.target.closest('.close');
       const link = event.target.closest('a[href^="#"]');
@@ -642,6 +643,30 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
     };
 
     // ---------- the opening, once ----------
+
+    // A press while the doors are still sliding would be lost: they jump into place under the pointer. So the sign
+    // that stands there once they have is the one that opens, unless the pointer travelled or the page scrolled.
+    let eatClick = false; // the click such a press makes may belong to whichever door was there before
+    addEventListener('pointerdown', () => { eatClick = false; }, true);
+    const openingPress = down => {
+      if (!down.isPrimary || down.button !== 0 || down.ctrlKey || down.metaKey || down.shiftKey || down.altKey || !stage.contains(down.target)) return;
+      eatClick = true;
+      const release = up => {
+        if (up.pointerId !== down.pointerId) return;
+        removeEventListener('pointerup', release, true);
+        removeEventListener('pointercancel', release, true);
+        // a swipe is cancelled by the browser as it starts to scroll; a drag has travelled
+        if (up.type !== 'pointerup' || !live || Math.hypot(up.clientX - down.clientX, up.clientY - down.clientY) > 10) return;
+        const under = document.elementFromPoint(up.clientX, up.clientY);
+        const sign = signs.find(s => s.el.contains(under));
+        if (!sign) return;
+        const hash = sign.face.getAttribute('href');
+        go(hash);
+        history.replaceState(null, '', hash);
+      };
+      addEventListener('pointerup', release, true);
+      addEventListener('pointercancel', release, true);
+    };
 
     const openingSequence = () => {
       const g = geo, [numza, riddleton, shop] = signs;
@@ -668,6 +693,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
       opening.from(svg(shop, '.awning'), { scaleY: 0, svgOrigin: '16 5', duration: 0.45, ease: 'power3.out' }, 1.15);
       opening.fromTo(svg(shop, '.door'), { opacity: 1, scaleX: 1, svgOrigin: '13 23' }, { scaleX: 0, duration: 0.38, ease: 'power3.inOut', immediateRender: true }, 1.45);
       opening.set(svg(shop, '.door'), { opacity: 0 });
+      addEventListener('pointerdown', openingPress, true); // before the doors jump
       ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(type => addEventListener(type, endOpening, { passive: true }));
     };
 
@@ -677,6 +703,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
       opening = null;
       running.progress(1).kill();
       gsap.set(svg(signs[0], '.n-line'), { clearProps: 'strokeDasharray,strokeDashoffset,opacity' });
+      removeEventListener('pointerdown', openingPress, true);
       ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(type => removeEventListener(type, endOpening));
     }
 
