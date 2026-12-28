@@ -1,569 +1,978 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Webbers Network Plt. | Official Gazette & Software Studio</title>
-    <meta name="description" content="Webbers Network Plt. - Privacy-first, ultra-efficient software applications designed to eliminate daily friction. Creators of Numza and Kedai Saya." />
-    
-    <!-- Favicon -->
-    <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome 6 Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webbers Network</title>
+<meta name="description" content="Webbers Network is a software company from Malaysia. We make Numza, an expense tracker, Riddleton, daily logic puzzles, and Kedai Saya, websites for small shops.">
+<link rel="canonical" href="https://webbersnetwork.com/">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://webbersnetwork.com/">
+<meta property="og:title" content="Webbers Network">
+<meta property="og:description" content="Webbers Network is a software company from Malaysia. We make Numza, an expense tracker, Riddleton, daily logic puzzles, and Kedai Saya, websites for small shops.">
+<meta property="og:image" content="https://webbersnetwork.com/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three signs: Numza, Riddleton and Kedai Saya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Webbers Network">
+<meta name="twitter:description" content="Webbers Network is a software company from Malaysia. We make Numza, an expense tracker, Riddleton, daily logic puzzles, and Kedai Saya, websites for small shops.">
+<meta name="twitter:image" content="https://webbersnetwork.com/assets/img/share.png">
+<meta name="twitter:image:alt" content="Three signs: Numza, Riddleton and Kedai Saya">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Webbers Network",
+  "legalName": "Webbers Network Plt.",
+  "url": "https://webbersnetwork.com/",
+  "logo": "https://webbersnetwork.com/assets/apple-touch-icon.png",
+  "email": "tech@webbersnetwork.com",
+  "founder": [
+    { "@type": "Person", "name": "William Tan", "sameAs": "https://www.linkedin.com/in/william-tan-6b268266/" },
+    { "@type": "Person", "name": "Nico Mong", "sameAs": "https://www.linkedin.com/in/nicomong/" }
+  ]
+}
+</script>
+<!--
+  Credits. Interface icon: Solar "add-circle-linear" by 480 Design, via Iconify, CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/); the close button is the same icon turned 45 degrees.
+  Motion: GSAP 3.15.1 with ScrollTrigger (GreenSock standard no charge licence, https://gsap.com/standard-license),
+  Lenis 1.3.32 (MIT, assets/js/lenis-LICENSE.txt).
+  Fonts: Archivo and Zen Kaku Gothic New (SIL Open Font License, texts in assets/fonts/).
+  Marks and pictures: our own products. The website pictured for Kedai Saya is Alan Plumbing Works, a shop made with it.
+-->
+<style>
+@font-face { font-family: "Archivo"; src: url("assets/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Zen Kaku Question"; src: url("assets/fonts/zen-kaku-question-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        paper: '#F9F9F7',
-                        ink: '#111111',
-                        editorial: '#CC0000',
-                        muted: '#E5E5E0',
-                        'neutral-100': '#F5F5F5',
-                        'neutral-200': '#E5E5E5',
-                        'neutral-500': '#737373',
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Times New Roman', 'serif'],
-                        body: ['"Lora"', 'Georgia', 'serif'],
-                        sans: ['"Inter"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #FFFFFF; color: #000000; font-family: "Archivo", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p { margin: 0; }
+img, svg { display: block; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[lang="ja"] { font-family: "Zen Kaku Question", sans-serif; font-weight: 700; }
+/* the brackets carry half a character of empty space each */
+.open-quote { margin-left: -0.4em; }
+.close-quote { margin-right: -0.4em; }
+
+:root { --bar: 72px; }
+.bar { height: var(--bar); padding: 0 32px; display: flex; align-items: center; background: #FFFFFF; }
+.wordmark { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.wordmark a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.from { margin-left: 16px; font-size: 16px; }
+.bar nav { margin-left: auto; display: flex; gap: 24px; }
+.bar nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: 16px; text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; }
+
+.numza { --field: #04342C; --ink: #F3FBEF; --paper: #F3F7F4; --ratio: 0.957; --target: 300; --share: 0.62; }
+.riddleton { --field: #FBF5EA; --ink: #2E2621; --paper: #FBF5EA; --ratio: 0.834; --target: 300; --share: 0.62; }
+.kedai { --field: #C23B22; --ink: #FFF8EC; --paper: #F7F4ED; --ratio: 1.304; --target: 250; --share: 0.52; }
+
+/* ---------- the plain page: three signs, then each product, complete without any script ---------- */
+
+/* one unit of the 1440x900 drawing: grows with a bigger window, never below 1px */
+.stage { --k: max(1px, min(100vw / 1440, (100svh - 72px) / 828)); --pad: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sign { display: contents; }
+
+.face { position: relative; grid-row: 1; display: block; height: calc(100svh - var(--bar)); min-height: 480px; overflow: clip; background: var(--field); color: var(--ink); text-decoration: none; }
+.face:focus-visible { outline-offset: -8px; }
+.numza .face { grid-column: 1; }
+.riddleton .face { grid-column: 2; }
+.kedai .face { grid-column: 3; }
+.face .mark { --h: min(calc(var(--target) * var(--k)), calc(22vw / var(--ratio)), calc(316.8 * var(--k) / var(--ratio))); position: absolute; left: 50%; top: 42%; width: calc(var(--h) * var(--ratio)); height: var(--h); transform: translate(-50%, -50%); }
+.mark svg { width: 100%; height: 100%; overflow: visible; }
+.name { font-weight: 700; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.face .name { position: absolute; left: var(--pad); bottom: calc(var(--pad) + 32.5 * var(--k)); font-size: min(calc(56 * var(--k)), 3.89vw); }
+.face .kind { position: absolute; left: var(--pad); bottom: var(--pad); font-size: calc(18 * var(--k)); line-height: 1.25; }
+.plus { position: absolute; right: var(--pad); bottom: var(--pad); width: 48px; height: 48px; }
+.plus svg, .close svg { width: 100%; height: 100%; }
+
+.detail { grid-column: 1 / -1; position: relative; overflow: clip; display: grid; grid-template-columns: minmax(280px, 2fr) minmax(0, 3fr); column-gap: 32px; align-items: end; padding: 72px var(--pad) 0 var(--pad); background: var(--field); color: var(--ink); }
+.numza .detail { grid-row: 2; }
+.riddleton .detail { grid-row: 3; }
+.kedai .detail { grid-row: 4; }
+.copy { align-self: center; padding-bottom: 72px; max-width: 420px; }
+.dname { margin-bottom: 16px; font-size: clamp(40px, 4vw, 64px); }
+.line { max-width: 17em; font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
+.links .solid { padding: 0 16px; background: var(--ink); color: var(--field); font-weight: 600; text-decoration: none; }
+.links .solid:hover { text-decoration: underline; }
+.links .solid:focus-visible { outline-color: var(--ink); }
+.links .plain { flex: 0 0 100%; }
+.links .plain span { text-decoration: underline; text-underline-offset: 4px; }
+.close { display: none; }
+
+/* the scene is drawn in the 700 x 682 box from x 440, y 146 of the 1440 drawing */
+.scene { position: relative; justify-self: end; width: min(700px, 100%); aspect-ratio: 700 / 682; container-type: size; }
+.scene > * { position: absolute; }
+.scene img { width: 100%; height: auto; }
+.phone { width: var(--pw); height: 190cqh; border: calc(var(--pw) * 0.0217) solid #101312; border-radius: calc(var(--pw) * 0.113) calc(var(--pw) * 0.113) 0 0; overflow: hidden; overflow: clip; background: var(--paper); }
+.numza .phone { --pw: 65.714cqw; left: 29.714%; top: 0; }
+.numza .wallet { --shift: min(7.43cqw, 32px); left: calc(-1 * var(--shift)); bottom: 4.4%; width: calc(34cqw + var(--shift)); }
+.riddleton .phone { --pw: 57.143cqw; left: 38.286%; top: 0; }
+.riddleton .florian { left: 11.429%; top: 22.58%; width: 30%; }
+.riddleton .edith { left: 0; top: 51.906%; width: 30.714%; }
+.kedai .page { --w: 102.857cqw; left: 11.429%; top: 0; width: var(--w); }
+.kedai .phone { --pw: 35.714cqw; left: 6.571%; top: 38.416%; }
+.address { display: flex; align-items: center; height: calc(var(--w) * 0.0695); padding: 0 calc(var(--w) * 0.033); border-radius: 14px 14px 0 0; background: #FFFFFF; color: #151B2B; font-size: max(12px, calc(var(--w) * 0.0264)); font-weight: 500; white-space: nowrap; }
+/* one pixel under the strip, so no hairline of the field shows between them */
+.unroll { overflow: hidden; overflow: clip; margin-top: -1px; }
+/* a door opened before its pictures arrive shows paper where they will be: no alt text, no broken picture */
+.unroll > div { aspect-ratio: 2400 / 2600; background: var(--paper); }
+.staged .scene img { color: transparent; }
+.staged .scene img.lost { visibility: hidden; }
+
+@media (max-width: 1279px) {
+  .stage { --pad: 24px; }
+  .face .plus { bottom: auto; top: var(--pad); }
+}
+
+@media (max-width: 899px) {
+  :root { --bar: 60px; }
+  .bar { padding: 0 20px; }
+  .stage { --pad: 20px; grid-template-columns: minmax(0, 1fr); }
+  .face { --band: max(200px, calc((100svh - 60px) / 3)); height: var(--band); min-height: 0; }
+  .numza .face { grid-column: 1; grid-row: 1; }
+  .riddleton .face { grid-column: 1; grid-row: 2; }
+  .kedai .face { grid-column: 1; grid-row: 3; }
+  .face .mark { --h: min(calc(var(--band) * var(--share)), calc(38vw / var(--ratio))); left: auto; right: 20px; top: 50%; transform: translateY(-50%); }
+  .numza .face .mark { right: calc(20px + var(--h) * 0.026); }
+  .face .name { font-size: 34px; bottom: 44px; }
+  .face .kind { bottom: 20px; font-size: 16px; white-space: nowrap; }
+  .face .plus { left: 14px; top: 14px; right: auto; width: 36px; height: 36px; }
+  .numza .detail { grid-row: 4; }
+  .riddleton .detail { grid-row: 5; }
+  .kedai .detail { grid-row: 6; }
+  .detail { grid-template-columns: minmax(0, 1fr); padding: 48px 0 0; }
+  .copy { padding: 0 20px 32px; }
+  .dname { font-size: 34px; }
+  .line { font-size: 17px; }
+  /* the phone layout of the scene: product on the right, its companion on the left, both running down */
+  .scene { justify-self: stretch; width: 100%; max-width: 600px; margin: 0 auto; aspect-ratio: auto; height: var(--sh, calc(340 * var(--su))); --su: min(100vw / 390, 1.6px); }
+  .phone { --pw: calc(236 * var(--su)); height: max(160cqh, calc(var(--pw) * 2.3)); }
+  .numza .phone, .riddleton .phone { --pw: calc(236 * var(--su)); left: auto; right: calc(16 * var(--su)); top: 0; }
+  .numza .wallet { --cw: min(calc(150 * var(--su)), calc(var(--sh, calc(340 * var(--su))) - 12px)); left: calc(6 * var(--su)); bottom: 12px; width: var(--cw); }
+  .riddleton .edith, .riddleton .florian { --cw: min(calc(116 * var(--su)), calc((var(--sh, calc(340 * var(--su))) - 18px) / 1.98)); top: auto; width: var(--cw); }
+  .riddleton .edith { left: calc(8 * var(--su)); bottom: 12px; }
+  .riddleton .florian { left: calc(52 * var(--su)); bottom: calc(12px + var(--cw) * 0.62); }
+  .scene { container-name: scene; }
+  @container scene (max-height: 170px) {
+    .riddleton .florian { visibility: hidden; }
+    .riddleton .edith { --cw: min(calc(116 * var(--su)), calc((var(--sh, 420px) - 12px) * 0.72)); }
+  }
+  .kedai .page { --w: calc(330 * var(--su)); left: auto; right: calc(-60 * var(--su)); }
+  .kedai .phone { --pw: calc(128 * var(--su)); left: calc(16 * var(--su)); right: auto; top: calc(var(--sh, calc(340 * var(--su))) * 0.3); }
+}
+
+@media (max-width: 699px) { .from { display: none; } }
+
+/* ---------- the stage: the same markup as three sliding doors ---------- */
+
+.staged .bar { position: sticky; top: 0; z-index: 10; }
+/* one step of scrolling is 0.75 of the stage; 3.3 steps from the first view to the last sign */
+.staged .track { height: calc((100vh - var(--bar)) * 3.475); }
+.staged .stage { position: sticky; top: var(--bar); display: block; height: calc(100vh - var(--bar)); overflow: hidden; overflow: clip; }
+@supports (height: 100lvh) {
+  .staged .track { height: calc(100lvh - var(--bar) + (100svh - var(--bar)) * 2.475); }
+  .staged .stage { height: calc(100lvh - var(--bar)); }
+}
+.staged .sign { display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; overflow: clip; background: var(--field); color: var(--ink); cursor: pointer; }
+.staged .sign.is-open { cursor: default; }
+.staged .numza { z-index: 1; }
+.staged .riddleton { z-index: 2; }
+.staged .kedai { z-index: 3; }
+.staged:not(.ready) .riddleton { transform: translateX(33.333%); }
+.staged:not(.ready) .kedai { transform: translateX(66.667%); }
+.staged:not(.ready) .face > * { visibility: hidden; }
+.staged.intro .riddleton, .staged.intro .kedai { transform: translateX(100%); }
+.staged .face { position: absolute; z-index: 1; left: 0; top: 0; width: 33.333%; height: 100%; min-height: 0; overflow: visible; background: none; }
+.staged .is-open .face { pointer-events: none; }
+.staged .face > * { position: absolute; left: 0; top: 0; right: auto; bottom: auto; margin: 0; transform: none; transform-origin: 0 0; }
+.staged .face .mark { width: var(--mw); height: var(--mh); }
+.staged .face .name { font-size: var(--name); }
+.staged .face .kind { font-size: var(--kind); white-space: nowrap; }
+.staged .detail { position: absolute; inset: 0; display: block; padding: 0; overflow: visible; background: none; visibility: hidden; }
+.staged .dname { display: none; }
+.staged .copy { position: absolute; left: var(--pad); bottom: var(--copy-bottom); top: auto; width: var(--copy-w); max-width: none; padding: 0; }
+.staged .line { font-size: var(--line); max-width: none; }
+.staged .links { margin-top: calc(var(--line) * 1.1); }
+.staged .links a { font-size: var(--link); }
+.staged .scene { position: absolute; left: var(--sx); top: var(--sy); width: var(--sw); height: var(--sh); margin: 0; max-width: none; }
+.staged .close { position: absolute; left: var(--close-x); top: var(--pad); display: block; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.close svg { transform: rotate(45deg); }
+@media (min-width: 900px) { .staged .numza .wallet { --shift: min(7.43cqw, var(--room, 0px)); } }
+
+@media (max-width: 899px) {
+  .staged:not(.ready) .riddleton { transform: translateY(33.333%); }
+  .staged:not(.ready) .kedai { transform: translateY(66.667%); }
+  .staged.intro .riddleton, .staged.intro .kedai { transform: translateY(100%); }
+  .staged .face { width: 100%; height: 33.333%; }
+  .staged .face .plus { width: 44px; height: 44px; padding: 4px; }
+  .staged .copy { top: var(--copy-top); bottom: auto; }
+  .staged .links { margin-top: 12px; column-gap: 8px; row-gap: 4px; }
+  .staged .scene { left: 0; width: 100%; }
+  .staged .close { width: 44px; height: 44px; padding: 2px; top: 16px; }
+}
+.staged.intro .face > * { visibility: hidden; }
+
+/* ---------- the fourth sign, and contact ---------- */
+
+.company { display: grid; grid-template-columns: minmax(0, 1fr); }
+.question { display: flex; align-items: center; justify-content: center; height: 300px; background: #000000; overflow: hidden; overflow: clip; }
+.question svg { height: 200px; width: auto; fill: #FFFFFF; font-weight: 800; }
+.words { display: flex; flex-direction: column; justify-content: center; padding: 56px 20px; }
+.words h2 { font-size: min(44px, calc((100vw - 40px) / 12.3)); line-height: 1.25; white-space: nowrap; }
+.phrase { display: inline-block; }
+.words .lead { max-width: 27em; margin-top: 24px; font-size: 20px; line-height: 1.55; text-wrap: pretty; }
+.words .small { max-width: 31em; margin-top: 20px; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+.contact { padding: 72px 20px 24px; background: #000000; color: #FFFFFF; }
+.contact h2 { max-width: 26em; font-size: 22px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.mail { container-type: inline-size; margin-top: 16px; }
+.mail span { display: block; overflow: hidden; overflow: clip; padding-bottom: 0.04em; font-size: calc(100cqw / 13.82); line-height: 1.2; }
+/* the whole address on one line, as wide as the page: it measures 13.79 em in Archivo 800 */
+.mail a { display: block; width: max-content; min-height: 44px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; text-underline-offset: 0.12em; text-decoration-thickness: max(1px, 0.03em); }
+.mail a:focus-visible { outline-offset: -3px; }
+.contact footer { margin-top: 56px; font-size: 14px; }
+
+@media (min-width: 900px) {
+  .company { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 640px; }
+  .question { height: auto; }
+  .question svg { height: min(420px, 34vw); }
+  .words { padding: 80px; }
+  .words h2 { font-size: min(44px, calc((50vw - 160px) / 12.3)); }
+  .contact { padding: 96px 32px 32px; }
+  .contact h2 { font-size: 24px; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .words { padding-left: 48px; padding-right: 48px; }
+  .words h2 { font-size: calc((50vw - 96px) / 12.3); }
+}
+</style>
+<script src="assets/js/gsap-3.15.1.min.js"></script>
+<script src="assets/js/scrolltrigger-3.15.1.min.js"></script>
+<script src="assets/js/lenis-1.3.32.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const short = matchMedia('(max-height: 559.98px)');
+  // the stage needs the motion library, permission to move and enough height; otherwise the plain page stands
+  const wanted = () => Boolean(window.gsap && window.ScrollTrigger) && !calm.matches && !short.matches;
+  const navType = (performance.getEntriesByType('navigation')[0] || {}).type;
+  const stored = (navType === 'reload' || navType === 'back_forward') ? sessionStorage.getItem('ts-scroll:' + location.pathname) : null;
+  const saved = stored === null ? null : Number(stored);
+  const hash = location.hash;
+  const arriving = !hash && !saved; // only a fresh visit to the top gets the opening
+
+  if (wanted()) {
+    root.classList.add('staged');
+    if (arriving) root.classList.add('intro');
+    history.scrollRestoration = 'manual';
+    // The browser's own jump to #riddleton and the like lands somewhere else along the scroll track and keeps
+    // pulling the page there until everything has loaded. Set the fragment aside: the page goes there itself.
+    if (hash) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+      let clicked = false;
+      addEventListener('click', () => { clicked = true; }, { once: true, capture: true });
+      addEventListener('load', () => setTimeout(() => { if (!clicked && !location.hash) history.replaceState(history.state, '', location.pathname + location.search + hash); }), { once: true });
+    }
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    try { start(); } catch (error) {
+      root.classList.remove('staged', 'intro', 'ready');
+      throw error;
+    }
+  });
+
+  function start() {
+    const stage = document.querySelector('.stage');
+    const track = document.querySelector('.track');
+    const bar = document.querySelector('.bar');
+    const signs = [...stage.querySelectorAll('.sign')].map(el => ({
+      el,
+      face: el.querySelector('.face'),
+      mark: el.querySelector('.mark'),
+      name: el.querySelector('.face .name'),
+      kind: el.querySelector('.kind'),
+      plus: el.querySelector('.plus'),
+      detail: el.querySelector('.detail'),
+      copy: el.querySelector('.copy'),
+      scene: el.querySelector('.scene'),
+      product: el.querySelector('.scene > .page, .scene > .phone:not(.friend)'),
+      friends: [...el.querySelectorAll('.friend')],
+      close: el.querySelector('.close'),
+      line: el.querySelector('.copy .line'),
+      links: el.querySelector('.copy .links'),
+      ratio: Number(getComputedStyle(el).getPropertyValue('--ratio')),
+      target: Number(getComputedStyle(el).getPropertyValue('--target')),
+      share: Number(getComputedStyle(el).getPropertyValue('--share')),
+    }));
+    const kedai = signs[2];
+    const typed = kedai.el.querySelector('.typed');
+    const address = typed.textContent;
+
+    let live = false;      // is the stage running
+    let state = 0;         // 0: the three signs; 1 to 3: that sign is open
+    let geo = null;        // layout numbers for the current window
+    let steps = 0;         // scroll position in steps
+    let lenis = null, trigger = null, timeline = null, opening = null;
+    let reveals = [];
+    const BOUNDS = [0.2, 1.2, 2.2], END = 3.3, SLACK = 0.04;
+    const clamp = window.gsap ? window.gsap.utils.clamp : null;
+
+    // ---------- geometry ----------
+
+    const measure = () => {
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;visibility:hidden;height:100vh;height:100svh;width:0';
+      document.body.appendChild(probe);
+      const viewport = probe.offsetHeight;
+      probe.remove();
+      const narrow = innerWidth < 900;
+      const barH = narrow ? 60 : 72;
+      const W = stage.clientWidth, H = viewport - barH;
+      const g = { W, H, narrow, barH, step: H * 0.75 };
+      const set = (el, name, value) => el.style.setProperty(name, value);
+      if (!narrow) {
+        g.T = W / 3;
+        g.s = clamp(96, 200, W * 0.104);
+        g.V = W - 2 * g.s;
+        const k = g.k = Math.max(1, Math.min(W / 1440, H / 828));
+        g.pad = W >= 1280 ? 32 : 24;
+        g.name = Math.min(56 * k, innerWidth * 0.0389);
+        g.kind = 18 * k;
+        // the scene keeps the drawing's place and size, and gives way to the text
+        let sc = Math.min((g.V - g.T) / 660, H / 828);
+        let copy = Math.min(300 * k, g.V - 700 * sc - 24 - g.pad);
+        if (copy < 250) { copy = 250; sc = (g.V - g.pad - copy - 24) / 700; }
+        g.sc = sc;
+        set(stage, '--pad', g.pad + 'px');
+        set(stage, '--room', Math.max(0, g.V - 700 * sc - (g.pad + copy) - 24) + 'px');
+        set(stage, '--copy-w', copy + 'px');
+        set(stage, '--line', 18 * k + 'px');
+        set(stage, '--link', 16 * k + 'px');
+        set(stage, '--copy-bottom', (stage.offsetHeight - H + g.pad) + 'px');
+        set(stage, '--sw', 700 * sc + 'px');
+        set(stage, '--sh', 682 * sc + 'px');
+        set(stage, '--sx', (g.V - 700 * sc) + 'px');
+        set(stage, '--sy', (H - 682 * sc) + 'px');
+        set(stage, '--close-x', (g.V - g.pad - 48) + 'px');
+      } else {
+        g.T = H / 3;
+        g.s = 64;
+        g.V = H - 2 * g.s;
+        const u = g.u = Math.max(1, Math.min(W / 390, H / 700, 1.4));
+        g.pad = 20;
+        g.name = 34 * u;
+        g.kind = 16 * u;
+        g.sc = Math.min(W / 390, 1.6);
+        set(stage, '--pad', '20px');
+        set(stage, '--copy-w', Math.min(W - 40, 420 * u) + 'px');
+        set(stage, '--line', 17 * u + 'px');
+        set(stage, '--link', 16 * u + 'px');
+        set(stage, '--close-x', (W - 20 - 44) + 'px');
+      }
+      set(stage, '--name', g.name + 'px');
+      set(stage, '--kind', g.kind + 'px');
+      signs.forEach(sign => {
+        const h = narrow
+          ? Math.min(g.T * sign.share, 0.38 * W / sign.ratio)
+          : Math.min(sign.target * g.k, 0.22 * W / sign.ratio, 316.8 * g.k / sign.ratio);
+        sign.mh = h;
+        sign.mw = h * sign.ratio;
+        sign.mark.style.setProperty('--mh', h + 'px');
+        sign.mark.style.setProperty('--mw', sign.mw + 'px');
+      });
+      signs.forEach(sign => {
+        sign.nameW = sign.name.offsetWidth;
+        sign.nameH = sign.name.offsetHeight;
+        sign.kindH = sign.kind.offsetHeight;
+        sign.copyH = sign.copy.offsetHeight;
+      });
+      // one size for the three names in the strips, set by the longest of them
+      g.inset = narrow ? 20 : clamp(10, 20, g.s * 0.11);
+      g.stripName = narrow ? 20 * g.u : Math.min(20, (g.s - 2 * g.inset) / (Math.max(...signs.map(s => s.nameW)) / g.name));
+      geo = g;
+    };
+
+    // where everything sits for a sign in a role: 'rest', 'open' or 'strip', in its own door's coordinates
+    const pose = (sign, role) => {
+      const g = geo, small = g.stripName / g.name;
+      const mark = (cx, cy, scale) => ({ x: cx - sign.mw * scale / 2, y: cy - sign.mh * scale / 2, scale });
+      if (!g.narrow) {
+        const plus = { x: g.T - g.pad - 48, y: g.W >= 1280 ? g.H - g.pad - 48 : g.pad };
+        if (role === 'strip') {
+          const scale = 0.58 * g.s / sign.mw;
+          return { mark: mark(g.s / 2, g.H * 0.42, scale), name: { x: g.inset, y: g.H - 20 - sign.nameH * small, scale: small }, kind: { x: g.inset, y: g.H - g.pad - sign.kindH, opacity: 0 }, plus: { ...plus, opacity: 0 }, face: [g.s, g.H] };
+        }
+        if (role === 'rest') {
+          const kindY = g.H - g.pad - sign.kindH;
+          return { mark: mark(g.T / 2, g.H * 0.42, 1), name: { x: g.pad, y: kindY - 10 * g.k - sign.nameH, scale: 1 }, kind: { x: g.pad, y: kindY, opacity: 1 }, plus: { ...plus, opacity: 1 }, face: [g.T, g.H] };
+        }
+        const kindY = g.H - g.pad - sign.copyH - 14 * g.k - sign.kindH;
+        const nameY = kindY - 10 * g.k - sign.nameH;
+        // the mark keeps its size and column, centred between the top and the words
+        const room = nameY - g.pad - 56 * g.k;
+        const scale = Math.min(1, room / sign.mh);
+        return { mark: mark(g.T / 2, (g.pad + nameY) / 2, scale), name: { x: g.pad, y: nameY, scale: 1 }, kind: { x: g.pad, y: kindY, opacity: 1 }, plus: { ...plus, opacity: 0 }, face: [g.V, g.H] };
+      }
+      const right = sign.el.classList.contains('numza') ? 0.026 : 0; // its outer dot reaches past the box
+      const plus = { x: 10, y: 10 };
+      if (role === 'strip') {
+        const scale = 36 * g.u / sign.mh;
+        return { mark: mark(g.W - 20 - sign.mw * scale / 2 - 36 * g.u * right, g.s / 2, scale), name: { x: 20, y: (g.s - sign.nameH * small) / 2, scale: small }, kind: { x: 20, y: g.T - 20 - sign.kindH, opacity: 0 }, plus: { ...plus, opacity: 0 }, face: [g.W, g.s] };
+      }
+      if (role === 'rest') {
+        const kindY = g.T - 18 - sign.kindH;
+        return { mark: mark(g.W - 20 - sign.mw / 2 - sign.mh * right, g.T / 2, 1), name: { x: 20, y: kindY - 8 - sign.nameH, scale: 1 }, kind: { x: 20, y: kindY, opacity: 1 }, plus: { ...plus, opacity: 1 }, face: [g.W, g.T] };
+      }
+      const markH = (g.H < 600 ? 40 : 52) * g.u;
+      const scale = markH / sign.mh;
+      const nameY = 16 + markH + 14 * g.u;
+      const kindY = nameY + sign.nameH + 6;
+      return { mark: mark(20 + sign.mw * scale / 2, 16 + markH / 2, scale), name: { x: 20, y: nameY, scale: 1 }, kind: { x: 20, y: kindY, opacity: 1 }, plus: { ...plus, opacity: 0 }, face: [g.W, g.V], copyTop: kindY + sign.kindH + 10 };
+    };
+
+    const doors = open => {
+      const g = geo, size = g.narrow ? g.H : g.W, far = size - g.s;
+      if (open === 1) return [0, size - 2 * g.s, far];
+      if (open === 2) return [0, g.s, far];
+      if (open === 3) return [0, g.s, 2 * g.s];
+      return [0, g.T, 2 * g.T];
+    };
+
+    // ---------- each mark's own small move ----------
+
+    const svg = (sign, selector) => sign.mark.querySelector(selector);
+    const moves = [
+      sign => gsap.fromTo(svg(sign, '.arc'), { rotation: 0, svgOrigin: '32 32' }, { rotation: 360, duration: 1.1, ease: 'power3.inOut' }),
+      sign => gsap.timeline()
+        .to(svg(sign, '.hat'), { rotation: -11, y: -34, svgOrigin: '520 326', duration: 0.3, ease: 'power3.out' })
+        .to(svg(sign, '.hat'), { rotation: 4, y: 0, duration: 0.32, ease: 'power3.in' })
+        .to(svg(sign, '.hat'), { rotation: 0, duration: 0.28, ease: 'power3.out' }),
+      sign => gsap.timeline()
+        .to(svg(sign, '.awning'), { scaleY: 0.18, svgOrigin: '16 5', duration: 0.42, ease: 'power3.inOut' })
+        .to(svg(sign, '.awning'), { scaleY: 1, duration: 0.48, ease: 'power3.out' }),
+    ];
+    const running = [];
+    const play = i => {
+      if (!live || opening || (running[i] && running[i].isActive())) return;
+      running[i] = moves[i](signs[i]);
+    };
+
+    // ---------- going from one state to another ----------
+
+    const unroll = (sign, instant, at) => {
+      const wrap = sign.el.querySelector('.unroll');
+      if (!wrap) return;
+      const chars = typed.children, inner = wrap.firstElementChild;
+      gsap.killTweensOf([wrap, inner, ...chars]);
+      if (instant) { gsap.set([wrap, inner], { yPercent: 0 }); gsap.set(chars, { opacity: 1 }); return; }
+      // the address types itself, then the page unrolls below it
+      gsap.set(chars, { opacity: 0 });
+      gsap.set(wrap, { yPercent: -100 });
+      gsap.set(inner, { yPercent: 100 });
+      timeline.to(chars, { opacity: 1, duration: 0.01, stagger: { amount: 0.72 }, ease: 'none' }, at);
+      timeline.to([wrap, inner], { yPercent: 0, duration: 0.6, ease: 'power3.out' }, at + 0.76);
+    };
+
+    const show = (next, instant) => {
+      const previous = state;
+      state = next;
+      if (timeline) timeline.kill();
+      timeline = gsap.timeline({ defaults: { duration: 0.95, ease: 'power3.inOut', overwrite: 'auto' } });
+      const move = (el, vars) => instant ? gsap.set(el, { ...vars, overwrite: 'auto' }) : timeline.to(el, vars, 0);
+      const at = doors(next);
+      signs.forEach((sign, i) => {
+        const role = next === 0 ? 'rest' : next === i + 1 ? 'open' : 'strip';
+        const p = pose(sign, role);
+        const isOpen = role === 'open', wasOpen = previous === i + 1;
+        sign.el.classList.toggle('is-open', isOpen);
+        sign.face.setAttribute('aria-expanded', String(isOpen));
+        sign.face.style.width = p.face[0] + 'px';
+        sign.face.style.height = p.face[1] + 'px';
+        move(sign.el, geo.narrow ? { x: 0, y: at[i] } : { x: at[i], y: 0 });
+        move(sign.mark, p.mark);
+        move(sign.name, p.name);
+        // the kind line and the plus leave at once and come back on arrival, so neither crosses the name
+        [[sign.kind, p.kind], [sign.plus, p.plus]].forEach(([el, to]) => {
+          const { opacity, ...place } = to;
+          move(el, place);
+          if (instant) gsap.set(el, { opacity });
+          else timeline.to(el, { opacity, duration: opacity ? 0.3 : 0.15, ease: 'power3.out' }, opacity ? 0.6 : 0);
+        });
+        if (p.copyTop !== undefined) {
+          sign.copy.style.setProperty('--copy-top', p.copyTop + 'px');
+          // the words always win; the scene takes whatever is left above the next door
+          const top = p.copyTop + sign.copyH + 30;
+          const height = Math.max(0, geo.V - top);
+          sign.scene.style.setProperty('--sy', top + 'px');
+          sign.scene.style.setProperty('--sh', height + 'px');
+          sign.scene.style.visibility = height < 56 ? 'hidden' : '';
+        } else if (!geo.narrow) {
+          sign.scene.style.removeProperty('--sy');
+          sign.scene.style.removeProperty('--sh');
+          sign.scene.style.visibility = '';
+        }
+
+        const extras = [sign.line, sign.links, sign.close];
+        if (isOpen) {
+          const fresh = !wasOpen || instant;
+          sign.detail.inert = false;
+          gsap.killTweensOf([sign.detail, ...extras]);
+          const hidden = sign.detail.style.visibility !== 'visible' || Number(gsap.getProperty(sign.detail, 'opacity')) < 0.05;
+          gsap.set(sign.detail, { visibility: 'visible', opacity: 1 });
+          if (instant) {
+            gsap.set([sign.product, ...sign.friends], { x: 0 });
+            gsap.set(extras, { opacity: 1, y: 0 });
+            unroll(sign, true);
+          } else if (fresh) {
+            if (hidden) {
+              gsap.set(sign.product, { x: 80 * geo.sc });
+              gsap.set(sign.friends, { x: 160 * geo.sc });
             }
+            gsap.set(extras, { opacity: 0, y: 12 });
+            timeline.to([sign.product, ...sign.friends], { x: 0 }, 0);
+            timeline.to(sign.line, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 0.6);
+            timeline.to([sign.links, sign.close], { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 0.7);
+            unroll(sign, false, 0.45);
+            timeline.call(play, [i], 0.65);
+          } else {
+            gsap.to(extras, { opacity: 1, y: 0, duration: 0.2 });
+          }
+        } else {
+          sign.detail.inert = true;
+          gsap.killTweensOf(sign.detail);
+          if (instant || !wasOpen) gsap.set(sign.detail, { visibility: 'hidden', opacity: 0 });
+          else gsap.to(sign.detail, { opacity: 0, duration: 0.2, ease: 'power3.out', onComplete: () => gsap.set(sign.detail, { visibility: 'hidden' }) });
         }
-    </script>
+      });
+      drift(instant);
+    };
 
-    <!-- Newsprint Custom CSS Tokens & Utilities -->
-    <style>
-        /* Enforce absolute sharp geometry */
-        *, *::before, *::after {
-            border-radius: 0px !important;
-        }
+    // while a sign stays open, more scrolling still moves its pictures a little
+    let drifters = [];
+    const drift = instant => {
+      if (!state) return;
+      const sign = signs[state - 1];
+      const from = BOUNDS[state - 1], to = state < 3 ? BOUNDS[state] : END;
+      const d = clamp(0, 1, (steps - from) / (to - from));
+      const unit = geo.narrow ? 1 : geo.sc;
+      const [product, friend] = drifters[state - 1];
+      // on a phone a companion never climbs out of the scene, towards the words
+      const reach = sign.friends.map(f => geo.narrow ? clamp(0, 40, f.offsetTop) : 40 * unit);
+      if (instant) {
+        gsap.set(sign.product, { y: -16 * unit * d });
+        sign.friends.forEach((f, i) => gsap.set(f, { y: -reach[i] * d }));
+      }
+      product(-16 * unit * d);
+      friend.forEach((to, i) => to(-reach[i] * d));
+    };
 
-        /* Dot Grid Pattern (Newsprint Texture) */
-        body {
-            background-color: #F9F9F7;
-            color: #111111;
-            font-family: 'Lora', Georgia, serif;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23111111' fill-opacity='0.04' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
-            overflow-x: hidden;
-        }
+    const wantedState = p => {
+      let next = state;
+      while (next < 3 && p >= BOUNDS[next] + SLACK) next += 1;
+      while (next > 0 && p < BOUNDS[next - 1] - SLACK) next -= 1;
+      return next;
+    };
 
-        /* Line Grid Overlay */
-        .newsprint-texture {
-            position: relative;
-        }
-        .newsprint-texture::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(0deg, transparent 98%, rgba(0,0,0,0.02) 100%),
-                linear-gradient(90deg, transparent 98%, rgba(0,0,0,0.02) 100%);
-            background-size: 3px 3px;
-            pointer-events: none;
-            opacity: 0.5;
-        }
+    const update = instant => {
+      if (!live) return;
+      steps = scrollY / geo.step;
+      const next = wantedState(steps);
+      if (next !== state) { endOpening(); show(next, instant); } else drift(false);
+    };
 
-        /* Drop Cap Effect */
-        .drop-cap::first-letter {
-            font-family: 'Playfair Display', serif;
-            font-size: 4.25rem;
-            line-height: 0.8;
-            float: left;
-            margin-right: 0.75rem;
-            margin-top: 0.2rem;
-            font-weight: 900;
-            color: #111111;
-        }
+    // ---------- moving the page ----------
 
-        /* Hard Offset Shadow Hover */
-        .hard-shadow-hover {
-            transition: all 0.2s ease-out;
-        }
-        .hard-shadow-hover:hover {
-            box-shadow: 4px 4px 0px 0px #111111;
-            transform: translate(-2px, -2px);
-        }
+    const scrollNow = y => {
+      if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); }
+      else window.scrollTo(0, y);
+      window.scrollTo(0, y);
+    };
 
-        /* Marquee Ticker Animation */
-        @keyframes marquee {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-            display: flex;
-            width: max-content;
-            animation: marquee 35s linear infinite;
-        }
-        .animate-marquee:hover {
-            animation-play-state: paused;
-        }
+    // a jump lands at once; the doors then move from where they are
+    const go = (hash, instant) => {
+      endOpening();
+      const i = ['#numza', '#riddleton', '#kedai-saya'].indexOf(hash);
+      if (i >= 0) {
+        steps = BOUNDS[i] + 0.25;
+        scrollNow(steps * geo.step);
+        if (state !== i + 1 || instant) show(i + 1, instant);
+        else drift(false);
+      } else if (hash === '#about' || hash === '#contact') {
+        const section = document.querySelector(hash);
+        scrollNow(Math.ceil(section.getBoundingClientRect().top + scrollY - geo.barH));
+        steps = scrollY / geo.step;
+        show(wantedState(steps), true); // straight there, without running through the signs
+      } else {
+        steps = 0;
+        scrollNow(0);
+        if (state !== 0 || instant) show(0, instant);
+      }
+    };
 
-        /* Numza Official Logo Styling */
-        .numza-logo-icon {
-            object-fit: contain;
-        }
+    const onClick = event => {
+      if (!live || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      const close = event.target.closest('.close');
+      const link = event.target.closest('a[href^="#"]');
+      if (!close && !link) return;
+      event.preventDefault();
+      if (close) {
+        const sign = signs.find(s => s.close === close);
+        go('#top');
+        history.replaceState(null, '', location.pathname + location.search);
+        if (event.detail === 0) sign.face.focus({ preventScroll: true });
+        return;
+      }
+      const hash = link.getAttribute('href');
+      go(hash);
+      history.replaceState(null, '', hash === '#top' ? location.pathname + location.search : hash);
+    };
 
-        /* Justified Editorial Columns */
-        .editorial-text {
-            text-align: justify;
-            hyphens: auto;
-        }
-    </style>
+    // ---------- the opening, once ----------
+
+    const openingSequence = () => {
+      const g = geo, [numza, riddleton, shop] = signs;
+      const line = svg(numza, '.n-line'), length = line.getTotalLength();
+      const at = doors(0), axis = g.narrow ? 'y' : 'x', far = g.narrow ? g.H : g.W;
+      const words = sign => [sign.name, sign.kind, sign.plus];
+      gsap.set(line, { strokeDasharray: length, strokeDashoffset: length, opacity: 0 });
+      gsap.set([riddleton.el, shop.el], { [axis]: far });
+      opening = gsap.timeline({ onComplete: endOpening });
+      opening.set(line, { opacity: 1 }, 0.02);
+      opening.to(line, { strokeDashoffset: 0, duration: 0.75, ease: 'power3.inOut' }, 0.02);
+      // the four nodes, each as the drawing line reaches it
+      numza.mark.querySelectorAll('.n-dot').forEach((dot, i) => opening.from(dot, { scale: 0, transformOrigin: '50% 50%', duration: 0.2, ease: 'power3.out' }, [0.02, 0.33, 0.45, 0.73][i]));
+      opening.from(svg(numza, '.arc'), { opacity: 0, rotation: -90, svgOrigin: '32 32', duration: 0.5, ease: 'power3.out' }, 0.6);
+      opening.to(riddleton.el, { [axis]: at[1], duration: 0.75, ease: 'power3.inOut' }, 0.35);
+      opening.to(shop.el, { [axis]: at[2], duration: 0.75, ease: 'power3.inOut' }, 0.55);
+      [[numza, 0.62], [riddleton, 0.95], [shop, 1.15]].forEach(([sign, t]) => {
+        opening.from(words(sign), { y: '+=28', opacity: 0, duration: 0.45, ease: 'power3.out', stagger: 0.04 }, t);
+      });
+      opening.from(svg(riddleton, '.hat'), { y: g.narrow ? -200 : -330, rotation: -14, svgOrigin: '520 326', duration: 0.5, ease: 'power3.in' }, 0.9);
+      opening.from(svg(riddleton, '.hat'), { opacity: 0, duration: 0.1, ease: 'none' }, 0.9);
+      opening.to(svg(riddleton, '.hat'), { rotation: 5, svgOrigin: '520 326', duration: 0.12, ease: 'power3.out' }, 1.4);
+      opening.to(svg(riddleton, '.hat'), { rotation: 0, duration: 0.2, ease: 'power3.out' }, 1.52);
+      opening.from(svg(shop, '.awning'), { scaleY: 0, svgOrigin: '16 5', duration: 0.45, ease: 'power3.out' }, 1.15);
+      opening.fromTo(svg(shop, '.door'), { opacity: 1, scaleX: 1, svgOrigin: '13 23' }, { scaleX: 0, duration: 0.38, ease: 'power3.inOut', immediateRender: true }, 1.45);
+      opening.set(svg(shop, '.door'), { opacity: 0 });
+      ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(type => addEventListener(type, endOpening, { passive: true }));
+    };
+
+    function endOpening() {
+      if (!opening) return;
+      const running = opening;
+      opening = null;
+      running.progress(1).kill();
+      gsap.set(svg(signs[0], '.n-line'), { clearProps: 'strokeDasharray,strokeDashoffset,opacity' });
+      ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(type => removeEventListener(type, endOpening));
+    }
+
+    // ---------- About and Contact, each once ----------
+
+    const revealLater = () => {
+      const from = (targets, trigger, vars) => {
+        const tween = gsap.from(targets, { duration: 0.8, ease: 'power3.out', ...vars, scrollTrigger: { trigger, start: 'top 72%', once: true } });
+        reveals.push(tween);
+      };
+      from('.question svg', '.company', { yPercent: 100, duration: 1 });
+      from('.phrase', '.words', { yPercent: 60, opacity: 0, stagger: 0.14 });
+      from('.words .lead, .words .small', '.words', { y: 18, opacity: 0, stagger: 0.08, delay: 0.4 });
+      const mail = gsap.from('.mail a', { yPercent: 110, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.mail', start: 'top 92%', once: true } });
+      reveals.push(mail);
+    };
+
+    // ---------- switching the stage on and off ----------
+
+    const enter = (first) => {
+      if (live) return;
+      live = true;
+      root.classList.add('staged');
+      history.scrollRestoration = 'manual';
+      gsap.registerPlugin(ScrollTrigger);
+      typed.replaceChildren(...[...address].map(c => Object.assign(document.createElement('span'), { textContent: c })));
+      signs.forEach(sign => { sign.detail.inert = true; });
+      drifters = signs.map(sign => [
+        gsap.quickTo(sign.product, 'y', { duration: 0.5, ease: 'power3.out' }),
+        sign.friends.map(f => gsap.quickTo(f, 'y', { duration: 0.5, ease: 'power3.out' })),
+      ]);
+      root.classList.add('ready');
+      measure();
+      if (window.Lenis) {
+        lenis = new Lenis({ autoRaf: false, smoothWheel: true, syncTouch: false, anchors: false });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(raf);
+        gsap.ticker.lagSmoothing(0);
+      }
+      state = 0;
+      show(0, true);
+      if (first && root.classList.contains('intro')) openingSequence();
+      root.classList.remove('intro');
+      trigger = ScrollTrigger.create({ start: 0, end: () => END * geo.step, onUpdate: () => update(false), onRefresh: () => update(false) });
+      addEventListener('scroll', onScroll, { passive: true });
+      revealLater();
+    };
+
+    const raf = time => lenis.raf(time * 1000);
+    const onScroll = () => update(false);
+
+    const leave = () => {
+      if (!live) return;
+      endOpening();
+      live = false;
+      if (timeline) timeline.kill();
+      if (trigger) trigger.kill();
+      reveals.forEach(t => { if (t.scrollTrigger) t.scrollTrigger.kill(); t.progress(1).kill(); });
+      reveals = [];
+      removeEventListener('scroll', onScroll);
+      if (lenis) { gsap.ticker.remove(raf); lenis.destroy(); lenis = null; }
+      root.classList.remove('staged', 'ready', 'intro');
+      history.scrollRestoration = 'auto';
+      const moved = stage.querySelectorAll('.sign, .face, .face > *, .detail, .copy, .line, .links, .close, .scene, .scene > *, .unroll, .unroll > *, .mark *');
+      gsap.killTweensOf(moved);
+      moved.forEach(el => {
+        if (el.closest('svg')) {
+          if (el.matches('.arc, .hat, .awning, .door, .n-line, .n-dot')) gsap.set(el, { clearProps: 'all' });
+          if (el.matches('.arc, .hat, .awning, .door, .n-dot')) el.removeAttribute('transform');
+        } else { gsap.set(el, { clearProps: 'all' }); el.removeAttribute('style'); }
+      });
+      gsap.set('.question svg, .phrase, .words .lead, .words .small, .mail a', { clearProps: 'all' });
+      stage.removeAttribute('style');
+      signs.forEach(sign => { sign.detail.inert = false; sign.face.removeAttribute('aria-expanded'); sign.el.classList.remove('is-open'); });
+      typed.textContent = address;
+      state = 0;
+    };
+
+    const relayout = () => {
+      if (!live) return;
+      const before = geo;
+      const end = END * before.step;
+      const past = scrollY - end;
+      const at = scrollY / before.step;
+      measure();
+      if (before.W === geo.W && before.H === geo.H) return; // a phone's browser bar coming or going
+      endOpening();
+      ScrollTrigger.refresh();
+      scrollNow(past > 0 ? END * geo.step + past : at * geo.step);
+      steps = scrollY / geo.step;
+      show(state, true);
+      update(true);
+    };
+
+    const choose = () => {
+      if (wanted() === live) return relayout();
+      if (live) leave(); else { enter(false); update(true); }
+    };
+    let pending = 0;
+    addEventListener('resize', () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(choose); });
+    calm.addEventListener('change', choose);
+    short.addEventListener('change', choose);
+
+    document.addEventListener('click', onClick);
+    addEventListener('pagehide', () => { if (live) sessionStorage.setItem('ts-scroll:' + location.pathname, String(Math.round(scrollY))); else sessionStorage.removeItem('ts-scroll:' + location.pathname); });
+
+    // one move per visit of the mouse to a sign; a door sliding under a still pointer does not count
+    signs.forEach((sign, i) => {
+      let visited = false;
+      sign.el.addEventListener('pointermove', event => { if (live && event.pointerType === 'mouse' && !visited) { visited = true; play(i); } });
+      sign.el.addEventListener('pointerleave', () => { visited = false; });
+    });
+
+    // a picture that never arrives leaves its paper, not a broken frame
+    stage.querySelectorAll('.scene img').forEach(img => {
+      const lost = () => img.classList.add('lost');
+      if (img.complete && !img.naturalWidth) lost(); else img.addEventListener('error', lost, { once: true });
+    });
+    // once the page has loaded, decode the pictures in a quiet moment, so the first door does not wait for them
+    const warm = () => (window.requestIdleCallback || (run => setTimeout(run, 200)))(() => stage.querySelectorAll('.scene img').forEach(img => img.decode().catch(() => {})));
+    if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
+
+    if (!wanted()) { root.classList.remove('staged', 'intro'); return; }
+    enter(true);
+
+    // a hash or a reload part way down lands in the right state, with no opening
+    let busy = false; // once the visitor has done something, loading never moves the page again
+    ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(type => addEventListener(type, () => { busy = true; }, { once: true, passive: true }));
+    const settle = () => {
+      if (!live) return;
+      measure();
+      ScrollTrigger.refresh();
+      if (busy) show(state, true);
+      else if (saved !== null) { scrollNow(saved); steps = scrollY / geo.step; show(wantedState(steps), true); }
+      else if (hash) go(hash, true);
+      else if (!opening) show(state, true);
+    };
+    // the names are measured again once their typeface has arrived
+    if (arriving) document.fonts.ready.then(() => { if (live) { measure(); if (!opening) show(state, true); } });
+    else {
+      settle();
+      document.fonts.ready.then(settle);
+      addEventListener('load', () => requestAnimationFrame(settle), { once: true });
+    }
+    addEventListener('hashchange', () => { if (live) go(location.hash); });
+  }
+})();
+</script>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-editorial selection:text-white">
+<body>
 
-    <!-- Top Newspaper Header / Metadata Bar -->
-    <header class="border-b border-ink bg-paper text-ink font-mono text-xs uppercase tracking-widest py-2 px-4 newsprint-texture">
-        <div class="max-w-screen-xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
-            <div class="flex items-center gap-3">
-                <span class="bg-editorial text-white px-2 py-0.5 font-bold tracking-normal">VOL. I</span>
-                <span>NO. 001</span>
-                <span class="hidden sm:inline">•</span>
-                <span class="hidden sm:inline">WEBBERS NETWORK PLT.</span>
-            </div>
-            <div class="flex items-center gap-4">
-                <span>KUALA LUMPUR & GLOBAL</span>
-                <span>•</span>
-                <span id="current-date">AUGUST 2026 EDITION</span>
-            </div>
-        </div>
-    </header>
+<header class="bar" id="top">
+  <p class="wordmark"><a href="#top">Webbers Network</a></p>
+  <p class="from">Software from Malaysia</p>
+  <nav><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
 
-    <!-- Main Masthead -->
-    <div class="max-w-screen-xl mx-auto w-full px-4 pt-6 pb-4">
-        <div class="border-t-4 border-b-2 border-ink py-6 my-2 text-center relative">
-            <div class="text-xs font-mono uppercase tracking-[0.3em] text-neutral-500 mb-2">The Official Gazette & Engineering Studio of Webbers Network Plt.</div>
-            <h1 class="font-serif font-black text-5xl sm:text-7xl lg:text-9xl tracking-tighter text-ink leading-[0.9] uppercase hover:opacity-95 transition-opacity">
-                WEBBERS NETWORK
-            </h1>
-            <p class="font-serif italic text-base sm:text-lg text-neutral-700 mt-3 max-w-2xl mx-auto">
-                "All the Software That's Fit to Build — Simple Solutions for Everyday Troubles"
+<main>
+  <h1 class="vh">Webbers Network: Numza, Riddleton and Kedai Saya</h1>
+
+  <div class="track">
+    <div class="stage">
+
+      <article class="sign numza">
+        <a class="face" href="#numza" aria-controls="numza">
+          <span class="mark" role="img" aria-label="Numza mark">
+            <svg viewBox="10 8 45 47" aria-hidden="true">
+              <defs><linearGradient id="numza-green" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#A3E635"/><stop offset="100%" stop-color="#84CC16"/></linearGradient></defs>
+              <g class="arc">
+                <path d="M 32 10 A 22 22 0 0 1 54 32" fill="none" stroke="#60846C" stroke-width="1.8" stroke-dasharray="0 5 1.6 3.4 1.6 3.4 1.6 3.4 1.6 3.4 1.6 3.4 1.6 3.4" stroke-linecap="round"/>
+                <circle cx="32" cy="10" r="2.2" fill="#83A383"/>
+                <circle cx="54" cy="32" r="2.2" fill="#83A383"/>
+              </g>
+              <g transform="translate(32,33) rotate(45)">
+                <path class="n-line" d="M-13,12 L-13,-12 L13,12 L13,-12" fill="none" stroke="url(#numza-green)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="n-dot" cx="-13" cy="12" r="3" fill="#EBFDCB"/>
+                <circle class="n-dot" cx="-13" cy="-12" r="3" fill="#A3E635"/>
+                <circle class="n-dot" cx="13" cy="12" r="3" fill="#EBFDCB"/>
+                <circle class="n-dot" cx="13" cy="-12" r="3" fill="#A3E635"/>
+              </g>
+            </svg>
+          </span>
+          <h2 class="name">Numza</h2>
+          <p class="kind">Expense tracker</p>
+          <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M15 12L12 12M12 12L9 12M12 12L12 9M12 12L12 15"/></g></svg></span>
+        </a>
+        <section class="detail" id="numza" aria-label="Numza">
+          <div class="copy">
+            <p class="name dname" aria-hidden="true">Numza</p>
+            <p class="line">Scan a receipt, say it out loud, or type “lunch&nbsp;12.50”. It&nbsp;lands in one clear&nbsp;list.</p>
+            <p class="links">
+              <a class="solid" href="https://apps.apple.com/app/numza-expense-tracker/id6794842644">App Store</a>
+              <a class="solid" href="https://play.google.com/store/apps/details?id=com.webbersnetwork.finsighto">Google Play</a>
+              <a class="plain" href="https://numza.app"><span>numza.app</span></a>
             </p>
-            <div class="py-3 text-center font-serif text-lg text-neutral-400 tracking-[0.8em] select-none">
-                ❖ ❖ ❖
+          </div>
+          <div class="scene">
+            <div class="phone"><img decoding="async" fetchpriority="low" src="assets/img/numza-home.webp" alt="Numza home screen with this month's spending and budgets" width="1080" height="1650"></div>
+            <img class="friend wallet" decoding="async" fetchpriority="low" src="assets/img/numza-wallet.webp" alt="Numza wallet" width="701" height="701">
+          </div>
+          <button class="close" type="button" aria-label="Close Numza"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M15 12L12 12M12 12L9 12M12 12L12 9M12 12L12 15"/></g></svg></button>
+        </section>
+      </article>
+
+      <article class="sign riddleton">
+        <a class="face" href="#riddleton" aria-controls="riddleton">
+          <span class="mark" role="img" aria-label="Riddleton mark, a letter R wearing a deerstalker">
+            <svg viewBox="201 96 642 770" aria-hidden="true">
+              <path fill="#C8761E" fill-rule="evenodd" d="M236 306L566 306C704 306 776 376 776 472C776 554 724 610 642 630L752 812C764 832 778 838 806 838L806 866L664 866L536 644L436 644L436 838L506 838L506 866L236 866L236 838L328 838L328 334L236 334ZM436 334L548 334C632 334 674 390 674 472C674 558 628 616 548 616L436 616Z"/>
+              <g class="hat">
+                <path fill="#2E2621" d="M338.8 326C313.6 204.3 402.6 133.2 501.6 119.3C600.7 105.4 705.8 149.2 715.1 273.1Z"/>
+                <path fill="#2E2621" d="M344.2 321.2C299.2 331.5 240.6 331.7 201.7 312.9C240 370.1 314.7 369.7 395.9 344.2Z"/>
+                <path fill="#2E2621" d="M708.6 269.9C754.7 267.5 811 251.5 843.4 222.7C822.3 288.3 750.4 308.5 665.3 306.3Z"/>
+                <path fill="none" stroke="#C8761E" stroke-width="8" stroke-opacity="0.55" d="M414.5 145.7C406.7 205.3 411.1 265.3 420 314.5M501.6 119.3L527 299.5M592.7 120.6C616.6 175.8 628.9 234.7 633.9 284.5M350.1 219.3L674.9 173.7M337.5 273.6L701.9 222.4"/>
+                <path fill="#2E2621" d="M474.7 129.1C462.9 102.5 481.1 87.8 498.8 99.5C512.7 83.4 534.2 92.5 530.2 121.3Z"/>
+              </g>
+            </svg>
+          </span>
+          <h2 class="name">Riddleton</h2>
+          <p class="kind">New: daily logic puzzles</p>
+          <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M15 12L12 12M12 12L9 12M12 12L12 9M12 12L12 15"/></g></svg></span>
+        </a>
+        <section class="detail" id="riddleton" aria-label="Riddleton">
+          <div class="copy">
+            <p class="name dname" aria-hidden="true">Riddleton</p>
+            <p class="line">Three cosy village puzzles a day, solved by deduction, never by&nbsp;guessing.</p>
+            <p class="links">
+              <a class="solid" href="https://apps.apple.com/app/riddleton-daily-logic-puzzle/id6844546376">App Store</a>
+              <a class="solid" href="https://play.google.com/store/apps/details?id=com.webbersnetwork.riddleton">Google Play</a>
+              <a class="plain" href="https://riddleton.app"><span>riddleton.app</span></a>
+            </p>
+          </div>
+          <div class="scene">
+            <img class="friend florian" decoding="async" fetchpriority="low" src="assets/img/portrait_resident_florian.webp" alt="Florian, a Riddleton villager" width="354" height="480">
+            <div class="phone"><img decoding="async" fetchpriority="low" src="assets/img/riddleton-board.webp" alt="A Riddleton puzzle board with villagers, places and clues" width="1120" height="2234"></div>
+            <img class="friend edith" decoding="async" fetchpriority="low" src="assets/img/portrait_resident_edith.webp" alt="Edith, a Riddleton villager" width="348" height="480">
+          </div>
+          <button class="close" type="button" aria-label="Close Riddleton"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M15 12L12 12M12 12L9 12M12 12L12 9M12 12L12 15"/></g></svg></button>
+        </section>
+      </article>
+
+      <article class="sign kedai">
+        <a class="face" href="#kedai-saya" aria-controls="kedai-saya">
+          <span class="mark" role="img" aria-label="Kedai Saya mark, a shopfront with a striped awning">
+            <svg viewBox="1 5 30 23" aria-hidden="true">
+              <path class="awning" d="M3 5h2L3 13H1z M9 5h4l-.5 8H8z M17 5h4l1.5 8h-5z M25 5h4l2 8h-4z" fill="#FFF8EC"/>
+              <path fill-rule="evenodd" d="M4 15h24v13H4z M14 19h4a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z" fill="#FFF8EC"/>
+              <path class="door" d="M14 19h4a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z" fill="#FFF8EC" opacity="0"/>
+            </svg>
+          </span>
+          <h2 class="name">Kedai Saya</h2>
+          <p class="kind">Websites for small shops</p>
+          <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M15 12L12 12M12 12L9 12M12 12L12 9M12 12L12 15"/></g></svg></span>
+        </a>
+        <section class="detail" id="kedai-saya" aria-label="Kedai Saya">
+          <div class="copy">
+            <p class="name dname" aria-hidden="true">Kedai Saya</p>
+            <p class="line">A website for your shop at its own address. RM10&nbsp;a&nbsp;month, no setup&nbsp;fee.</p>
+            <p class="links">
+              <a class="solid" href="https://kedai-saya.com">kedai-saya.com</a>
+              <a class="plain" href="https://alanplumbingworks.kedai-saya.com/"><span>See one live</span></a>
+            </p>
+          </div>
+          <div class="scene">
+            <div class="page">
+              <p class="address"><span class="vh">alanplumbingworks.kedai-saya.com</span><span class="typed" aria-hidden="true">alanplumbingworks.kedai-saya.com</span></p>
+              <div class="unroll"><div><img decoding="async" fetchpriority="low" src="assets/img/alan-desktop-tall.webp" alt="Alan Plumbing Works, a shop website made with Kedai Saya" width="2400" height="2600"></div></div>
             </div>
-        </div>
+            <div class="friend phone"><img decoding="async" fetchpriority="low" src="assets/img/alan-phone.webp" alt="The same shop website on a phone" width="1120" height="2470"></div>
+          </div>
+          <button class="close" type="button" aria-label="Close Kedai Saya"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M15 12L12 12M12 12L9 12M12 12L12 9M12 12L12 15"/></g></svg></button>
+        </section>
+      </article>
+
     </div>
+  </div>
 
-    <!-- Navigation Line Bar -->
-    <nav class="border-y border-ink bg-paper py-2.5 px-4 mb-8">
-        <div class="max-w-screen-xl mx-auto flex justify-between items-center font-sans text-xs uppercase tracking-widest font-bold">
-            <div class="flex items-center gap-6 sm:gap-10">
-                <a href="#front-page" class="hover:text-editorial transition-colors">Front Page</a>
-                <a href="#products" class="hover:text-editorial transition-colors flex items-center gap-1.5">
-                    <span class="inline-block w-2 h-2 bg-editorial"></span> Products
-                </a>
-                <a href="#creed" class="hover:text-editorial transition-colors">The Creed</a>
-                <a href="#contact" class="hover:text-editorial transition-colors">Correspondence</a>
-            </div>
-            <div class="hidden md:flex items-center gap-2 font-mono text-[10px] text-neutral-500">
-                <span>STATUS: ACTIVE DISPATCH</span>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Marquee Ticker (Evergreen Company Taglines) -->
-    <div class="bg-ink text-paper py-2.5 border-y-2 border-ink overflow-hidden mb-12 select-none">
-        <div class="animate-marquee flex items-center font-mono text-xs uppercase tracking-wider">
-            <!-- Item 1 -->
-            <span class="flex items-center gap-3 px-6">
-                <span class="bg-editorial text-white text-[10px] font-bold px-1.5 py-0.5 font-sans">WEBBERS NETWORK</span>
-                <span>Privacy-First Software Studio</span>
-            </span>
-            <span class="text-editorial">◆</span>
-            <!-- Item 2 -->
-            <span class="flex items-center gap-3 px-6">
-                <span class="bg-paper text-ink text-[10px] font-bold px-1.5 py-0.5 font-sans">PHILOSOPHY</span>
-                <span>「面倒くさくないですか？」 Eliminating Everyday Friction</span>
-            </span>
-            <span class="text-editorial">◆</span>
-            <!-- Item 3 -->
-            <span class="flex items-center gap-3 px-6">
-                <span class="bg-editorial text-white text-[10px] font-bold px-1.5 py-0.5 font-sans">FLAGSHIP PRODUCT</span>
-                <span>Numza — Effortless Personal Finance</span>
-            </span>
-            <span class="text-editorial">◆</span>
-            <!-- Item 4 -->
-            <span class="flex items-center gap-3 px-6">
-                <span class="bg-paper text-ink text-[10px] font-bold px-1.5 py-0.5 font-sans">ARCHITECTURE</span>
-                <span>On-Device Privacy & Bank-Grade Security</span>
-            </span>
-            <span class="text-editorial">◆</span>
-
-            <!-- Repeat Loop -->
-            <span class="flex items-center gap-3 px-6">
-                <span class="bg-editorial text-white text-[10px] font-bold px-1.5 py-0.5 font-sans">WEBBERS NETWORK</span>
-                <span>Privacy-First Software Studio</span>
-            </span>
-            <span class="text-editorial">◆</span>
-            <span class="flex items-center gap-3 px-6">
-                <span class="bg-paper text-ink text-[10px] font-bold px-1.5 py-0.5 font-sans">PHILOSOPHY</span>
-                <span>「面倒くさくないですか？」 Eliminating Everyday Friction</span>
-            </span>
-            <span class="text-editorial">◆</span>
-            <span class="flex items-center gap-3 px-6">
-                <span class="bg-editorial text-white text-[10px] font-bold px-1.5 py-0.5 font-sans">FLAGSHIP PRODUCT</span>
-                <span>Numza — Effortless Personal Finance</span>
-            </span>
-            <span class="text-editorial">◆</span>
-            <span class="flex items-center gap-3 px-6">
-                <span class="bg-paper text-ink text-[10px] font-bold px-1.5 py-0.5 font-sans">ARCHITECTURE</span>
-                <span>On-Device Privacy & Bank-Grade Security</span>
-            </span>
-            <span class="text-editorial">◆</span>
-        </div>
+  <section class="company" id="about">
+    <div class="question">
+      <!-- the viewBox is the outline of Archivo 800 "?", so it centres by what you see -->
+      <svg viewBox="49.8 -699.1 504.4 699.1" width="303" height="420" aria-hidden="true"><text x="0" y="0" font-size="1000">?</text></svg>
     </div>
+    <div class="words">
+      <h2 lang="ja" aria-label="「面倒くさくないですか？」"><span aria-hidden="true"><span class="phrase"><span class="open-quote">「</span>面倒くさく</span><span class="phrase">ない</span><span class="phrase">ですか？<span class="close-quote">」</span></span></span></h2>
+      <p class="lead">Isn’t it troublesome? That is what we ask when a small job keeps getting in the way. Then we make something simple that takes care of it. Webbers Network is a software company from Malaysia.</p>
+      <p class="small">There are no ads in our apps, and we don’t sell your data.</p>
+      <p class="small">Founded by <a href="https://www.linkedin.com/in/william-tan-6b268266/">William Tan</a> and <a href="https://www.linkedin.com/in/nicomong/">Nico Mong</a>.</p>
+    </div>
+  </section>
 
-    <!-- Main Content Grid -->
-    <main class="max-w-screen-xl mx-auto w-full px-4 flex-grow">
+  <section class="contact" id="contact">
+    <h2>Questions about a product, or a business enquiry?</h2>
+    <p class="mail"><span><a href="mailto:tech@webbersnetwork.com">tech@webbersnetwork.com</a></span></p>
+    <footer>© 2026 Webbers Network Plt., registered in Malaysia.</footer>
+  </section>
+</main>
 
-        <!-- SECTION 1: FRONT PAGE LEAD STORY -->
-        <section id="front-page" class="newsprint-texture mb-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 border-b-2 border-ink pb-12">
-                
-                <!-- Main Article (8 Cols) -->
-                <article class="lg:col-span-8 lg:border-r border-ink lg:pr-8">
-                    <div class="flex items-center justify-between border-b border-ink pb-2 mb-4 font-mono text-xs text-neutral-500 uppercase tracking-widest">
-                        <span>LEAD STORY • DISPATCH NO. 01</span>
-                        <span>BY WILLIAM TAN, NICO MONG & TEAM</span>
-                    </div>
-
-                    <h2 class="font-serif font-black text-4xl sm:text-5xl lg:text-6xl text-ink leading-tight mb-6 tracking-tight">
-                        Engineering Simplicity: Identifying Everyday Troubles, Building Decisive Software
-                    </h2>
-
-                    <div class="editorial-text text-base leading-relaxed text-ink space-y-4 font-body">
-                        <p class="drop-cap">
-                            Webbers Network Plt. is a technology studio focused on building high-utility, privacy-first software applications. We observe common, daily friction points and ask one simple question: <strong class="font-serif italic font-bold">「面倒くさくないですか？」</strong> (Isn’t it troublesome?). We identify these small inefficiencies and craft clean, automated solutions to make them go away.
-                        </p>
-                        <p>
-                            Modern software often suffers from excessive complexity, aggressive data collection, and intrusive clutter. At Webbers Network, we take the opposite path. We engineer products designed for extreme speed, absolute data privacy, and minimal cognitive load—delivering tools that simply work when you need them most.
-                        </p>
-                    </div>
-
-                    <!-- Callout Quote Box -->
-                    <div class="my-8 p-6 border-l-4 border-editorial bg-neutral-100 font-serif italic text-xl text-ink">
-                        "We don't build software to hold your attention hostage. We build software to resolve your problem instantly so you can get back to what matters."
-                    </div>
-                </article>
-
-                <!-- Sidebar Company Overview (4 Cols) -->
-                <aside class="lg:col-span-4 flex flex-col justify-between">
-                    <div class="border border-ink bg-paper p-6 mb-6">
-                        <div class="border-b-2 border-ink pb-3 mb-4 flex items-center justify-between font-mono text-xs uppercase tracking-widest font-bold">
-                            <span>COMPANY AT A GLANCE</span>
-                            <i class="fa-solid fa-building text-editorial"></i>
-                        </div>
-                        
-                        <div class="space-y-5 font-mono text-xs">
-                            <div class="border-b border-muted pb-3">
-                                <div class="text-neutral-500 uppercase">ENTITY</div>
-                                <div class="text-sm font-bold text-ink mt-0.5">Webbers Network Plt.</div>
-                            </div>
-
-                            <div class="border-b border-muted pb-3">
-                                <div class="text-neutral-500 uppercase">PRIMARY FOCUS</div>
-                                <div class="text-sm font-bold text-ink mt-0.5">Consumer Software & Digital Utilities</div>
-                            </div>
-
-                            <div class="border-b border-muted pb-3">
-                                <div class="text-neutral-500 uppercase">PHILOSOPHY</div>
-                                <div class="text-sm font-bold text-ink mt-0.5">Privacy-First & Frictionless</div>
-                            </div>
-
-                            <div>
-                                <div class="text-neutral-500 uppercase">HEADQUARTERS</div>
-                                <div class="text-sm font-bold text-ink mt-0.5">Malaysia (Global Distribution)</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Quick Access Box -->
-                    <div class="border border-ink bg-ink text-paper p-6">
-                        <div class="font-mono text-xs uppercase tracking-widest text-editorial font-bold mb-2">FLAGSHIP APP</div>
-                        <h3 class="font-serif font-bold text-xl mb-2 flex items-center gap-2">
-                            <img src="images/numza_logo.png" alt="Numza Logo" class="numza-logo-icon w-6 h-6 inline-block">
-                            <span>Numza</span>
-                        </h3>
-                        <p class="font-body text-xs text-neutral-200 leading-relaxed mb-4">
-                            Our flagship smart expense tracking application for personal finance.
-                        </p>
-                        <a href="https://numza.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2.5 px-4 bg-paper text-ink font-sans font-bold text-xs uppercase tracking-widest hover:bg-editorial hover:text-white transition-colors border border-transparent">
-                            Visit Numza.app <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-[10px]"></i>
-                        </a>
-                    </div>
-                </aside>
-
-            </div>
-        </section>
-
-        <!-- SECTION 2: PRODUCT PORTFOLIO -->
-        <section id="products" class="mb-20">
-            <!-- Heavy Section Divider -->
-            <div class="border-t-4 border-ink pt-8 mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
-                <div>
-                    <div class="font-mono text-xs uppercase tracking-widest text-editorial font-bold mb-1">PAGE TWO • PRODUCTS</div>
-                    <h2 class="font-serif font-black text-4xl sm:text-5xl text-ink uppercase tracking-tight">
-                        Product Portfolio
-                    </h2>
-                </div>
-                <div class="font-mono text-xs text-neutral-500 uppercase tracking-widest">
-                    ACTIVE PROJECTS • 02
-                </div>
-            </div>
-
-            <!-- Portfolio cards: Numza (flagship product) and Kedai Saya (the small-business web service) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-
-            <!-- Numza Summary Box -->
-            <div class="border-2 border-ink bg-paper hard-shadow-hover p-8 sm:p-10 flex flex-col h-full">
-                <div class="inline-flex items-center gap-2 bg-ink text-paper font-mono text-xs px-3 py-1 uppercase tracking-widest mb-4 self-start">
-                    <i class="fa-solid fa-star text-editorial"></i> Flagship Product
-                </div>
-
-                <h3 class="font-serif font-black text-3xl sm:text-4xl text-ink mb-3 leading-tight flex items-center gap-3">
-                    <img src="images/numza_logo.png" alt="Numza Logo" class="numza-logo-icon w-9 h-9 inline-block">
-                    <a href="https://numza.app" target="_blank" rel="noopener noreferrer" class="hover:text-editorial transition-colors">
-                        Numza
-                    </a>
-                </h3>
-
-                <p class="font-serif italic text-lg text-neutral-700 mb-4">
-                    Effortless Expense Tracking &amp; Personal Finance
-                </p>
-
-                <p class="font-body text-[15px] text-ink leading-relaxed mb-8">
-                    Numza is a privacy-focused financial assistant developed by Webbers Network Plt. Designed to eliminate the hassle of traditional expense logging, Numza combines natural input, AI-powered receipt scanning, and on-device privacy to give users complete clarity over their personal finances.
-                </p>
-
-                <!-- Action Buttons -->
-                <div class="flex flex-wrap items-center gap-4 mt-auto">
-                    <a href="https://numza.app" target="_blank" rel="noopener noreferrer"
-                       class="bg-ink text-paper font-sans font-bold text-xs uppercase tracking-widest px-6 py-3.5 border border-ink hover:bg-paper hover:text-ink hover:shadow-[4px_4px_0px_0px_#111111] transition-all inline-flex items-center gap-2 min-h-[44px]">
-                        <span>Visit Numza.app</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Kedai Saya Summary Box -->
-            <div class="border-2 border-ink bg-paper hard-shadow-hover p-8 sm:p-10 flex flex-col h-full">
-                <div class="inline-flex items-center gap-2 bg-ink text-paper font-mono text-xs px-3 py-1 uppercase tracking-widest mb-4 self-start">
-                    <i class="fa-solid fa-shop text-editorial"></i> Service
-                </div>
-
-                <h3 class="font-serif font-black text-3xl sm:text-4xl text-ink mb-3 leading-tight">
-                    <a href="https://kedai-saya.com" target="_blank" rel="noopener noreferrer" class="hover:text-editorial transition-colors">
-                        Kedai Saya
-                    </a>
-                </h3>
-
-                <p class="font-serif italic text-lg text-neutral-700 mb-4">
-                    A Website for Your Shop, at Its Own Address
-                </p>
-
-                <p class="font-body text-[15px] text-ink leading-relaxed mb-8">
-                    Kedai Saya is our service for Malaysian small businesses: a simple static website at the shop's own address — <span class="font-mono text-[13px]">yourshop.kedai-saya.com</span> — for <strong class="font-bold">RM100 once, then RM10 a month</strong>. No page builders, no plugins, and nothing for the owner to maintain.
-                </p>
-
-                <!-- Action Buttons -->
-                <div class="flex flex-wrap items-center gap-4 mt-auto">
-                    <a href="https://kedai-saya.com" target="_blank" rel="noopener noreferrer"
-                       class="bg-ink text-paper font-sans font-bold text-xs uppercase tracking-widest px-6 py-3.5 border border-ink hover:bg-paper hover:text-ink hover:shadow-[4px_4px_0px_0px_#111111] transition-all inline-flex items-center gap-2 min-h-[44px]">
-                        <span>Visit kedai-saya.com</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
-                </div>
-            </div>
-
-            </div>
-        </section>
-
-
-        <!-- SECTION 3: THE CREED (INVERTED DARK SECTION) -->
-        <section id="creed" class="mb-20">
-            <div class="bg-ink text-paper p-8 sm:p-12 border-2 border-ink shadow-[8px_8px_0px_0px_#CC0000]">
-                <div class="max-w-screen-lg mx-auto">
-                    <div class="font-mono text-xs text-editorial uppercase tracking-widest font-bold mb-2">PAGE THREE • EDITORIAL OPINION</div>
-                    <h2 class="font-serif font-black text-4xl sm:text-5xl text-paper mb-6 uppercase tracking-tight">
-                        The Webbers Network Creed
-                    </h2>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4 font-mono text-xs">
-                        
-                        <div class="border-l-2 border-editorial pl-4">
-                            <span class="text-editorial text-sm font-bold block mb-2">PRINCIPLE I</span>
-                            <h3 class="font-serif text-lg font-bold text-paper mb-2">Identify Small Troubles</h3>
-                            <p class="font-body text-neutral-300 leading-relaxed">
-                                Great software doesn't need to reinvent the wheel. It targets daily annoyances—like cumbersome expense logging—and eliminates them with surgical precision.
-                            </p>
-                        </div>
-
-                        <div class="border-l-2 border-editorial pl-4">
-                            <span class="text-editorial text-sm font-bold block mb-2">PRINCIPLE II</span>
-                            <h3 class="font-serif text-lg font-bold text-paper mb-2">Uncompromising Privacy</h3>
-                            <p class="font-body text-neutral-300 leading-relaxed">
-                                We believe user data is sacred. Where others harvest user records for ad monetization, we build on-device AI algorithms that keep sensitive information local.
-                            </p>
-                        </div>
-
-                        <div class="border-l-2 border-editorial pl-4">
-                            <span class="text-editorial text-sm font-bold block mb-2">PRINCIPLE III</span>
-                            <h3 class="font-serif text-lg font-bold text-paper mb-2">Zero Software Bloat</h3>
-                            <p class="font-body text-neutral-300 leading-relaxed">
-                                We reject unnecessary dependencies, complex onboarding sequences, and hidden subscription traps. Clean engineering results in fast, lasting tools.
-                            </p>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 4: CORRESPONDENCE / GET IN TOUCH -->
-        <section id="contact" class="mb-16">
-            <div class="border-t-4 border-ink pt-8 mb-8 flex justify-between items-end">
-                <div>
-                    <div class="font-mono text-xs uppercase tracking-widest text-editorial font-bold mb-1">PAGE FOUR • CORRESPONDENCE</div>
-                    <h2 class="font-serif font-black text-4xl text-ink uppercase tracking-tight">
-                        Get In Touch
-                    </h2>
-                </div>
-                <div class="font-mono text-xs text-neutral-500 uppercase tracking-widest hidden sm:block">
-                    DIRECT INQUIRIES & FEEDBACK
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 border border-ink bg-paper p-8">
-                
-                <div class="md:col-span-7">
-                    <h3 class="font-serif font-bold text-2xl text-ink mb-3">Send us a message</h3>
-                    <p class="font-body text-base text-neutral-700 leading-relaxed mb-6">
-                        Have questions about our products or business inquiries? We'd love to hear from you.
-                    </p>
-
-                    <div class="space-y-4 font-mono text-xs">
-                        <div class="border-b-2 border-ink pb-2">
-                            <span class="text-neutral-500 uppercase block mb-1">PRIMARY EMAIL DISPATCH</span>
-                            <a href="mailto:tech@webbersnetwork.com" class="font-sans font-bold text-base text-ink hover:text-editorial transition-colors">
-                                tech@webbersnetwork.com
-                            </a>
-                        </div>
-
-                        <div class="border-b-2 border-ink pb-2">
-                            <span class="text-neutral-500 uppercase block mb-1">FOUNDERS & LEADERSHIP</span>
-                            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mt-1">
-                                <a href="https://www.linkedin.com/in/william-tan-6b268266/" target="_blank" rel="noopener noreferrer" class="font-sans font-bold text-base text-ink hover:text-editorial transition-colors inline-flex items-center gap-2">
-                                    <i class="fa-brands fa-linkedin text-lg"></i>
-                                    <span>William Tan</span>
-                                </a>
-                                <a href="https://www.linkedin.com/in/nicomong/" target="_blank" rel="noopener noreferrer" class="font-sans font-bold text-base text-ink hover:text-editorial transition-colors inline-flex items-center gap-2">
-                                    <i class="fa-brands fa-linkedin text-lg"></i>
-                                    <span>Nico Mong</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="md:col-span-5 border-t md:border-t-0 md:border-l border-ink pt-6 md:pt-0 md:pl-8 flex flex-col justify-between">
-                    <div>
-                        <div class="font-mono text-xs uppercase font-bold text-editorial mb-2">OFFICIAL REGISTRATION</div>
-                        <h4 class="font-serif font-bold text-lg text-ink mb-2">Webbers Network Plt.</h4>
-                        <p class="font-body text-xs text-neutral-600 leading-relaxed mb-4">
-                            Registered Limited Liability Partnership in Malaysia. Dedicated to consumer software excellence and digital utility tools.
-                        </p>
-                    </div>
-
-                    <a href="mailto:tech@webbersnetwork.com" class="bg-editorial text-white font-sans font-bold text-xs uppercase tracking-widest px-6 py-3.5 text-center border border-editorial hover:bg-ink hover:border-ink transition-colors min-h-[44px] flex items-center justify-center">
-                        Contact Tech Support <i class="fa-solid fa-paper-plane ml-2"></i>
-                    </a>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Newspaper Footer (Colophon) -->
-    <footer class="border-t-4 border-ink bg-paper pt-12 pb-16 px-4 newsprint-texture">
-        <div class="max-w-screen-xl mx-auto">
-            
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-ink font-mono text-xs">
-                
-                <div class="md:col-span-5">
-                    <h3 class="font-serif font-black text-2xl text-ink uppercase mb-2">WEBBERS NETWORK PLT.</h3>
-                    <p class="font-body text-xs text-neutral-600 leading-relaxed mb-4">
-                        All rights reserved. Published in Malaysia. Distributed globally via GitHub Pages & Webbers Network Infrastructure.
-                    </p>
-                    <div class="text-[10px] text-neutral-500 uppercase">
-                        Typeset in Playfair Display, Lora, Inter & JetBrains Mono
-                    </div>
-                </div>
-
-                <div class="md:col-span-3">
-                    <div class="font-bold text-ink uppercase mb-3 text-editorial">NAVIGATION</div>
-                    <ul class="space-y-2 uppercase text-neutral-700">
-                        <li><a href="#front-page" class="hover:text-ink">Front Page</a></li>
-                        <li><a href="#products" class="hover:text-ink">Product Portfolio</a></li>
-                        <li><a href="#creed" class="hover:text-ink">The Creed</a></li>
-                        <li><a href="#contact" class="hover:text-ink">Correspondence</a></li>
-                    </ul>
-                </div>
-
-                <div class="md:col-span-4">
-                    <div class="font-bold text-ink uppercase mb-3 text-editorial">PRODUCTS & PORTFOLIO</div>
-                    <ul class="space-y-2 uppercase text-neutral-700">
-                        <li>
-                            <a href="https://numza.app" target="_blank" rel="noopener noreferrer" class="hover:text-ink inline-flex items-center gap-2">
-                                <img src="images/numza_logo.png" alt="Numza Logo" class="numza-logo-icon w-5 h-5 inline-block">
-                                <span>Numza Official Site ↗</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://kedai-saya.com" target="_blank" rel="noopener noreferrer" class="hover:text-ink inline-flex items-center gap-2">
-                                <i class="fa-solid fa-shop w-5 text-center"></i>
-                                <span>Kedai Saya Official Site ↗</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-[11px] text-neutral-500 uppercase">
-                <div>
-                    &copy; 2026 Webbers Network Plt. • Printed in Malaysia
-                </div>
-                <div>
-                    Edition Vol. 1.0 • Built with Newsprint Grid Architecture
-                </div>
-            </div>
-
-        </div>
-    </footer>
-
-    <!-- Simple Script for Dynamic Date -->
-    <script>
-        const dateElement = document.getElementById('current-date');
-        if (dateElement) {
-            const now = new Date();
-            const options = { month: 'LONG', YEAR: 'numeric' };
-            const monthYear = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }).toUpperCase();
-            dateElement.textContent = `${monthYear} EDITION`;
-        }
-    </script>
 </body>
 </html>
